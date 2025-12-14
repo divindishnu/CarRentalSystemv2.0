@@ -1,0 +1,100 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Wheels Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestige Wheels Car Rental</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <link rel="icon" href="data:,"> 
+</head>
+<body>
+    <div class="container">
+        {{HEADER}}
+        
+        <form action="/rent" method="post">
+            <fieldset class="car-selection">
+                <legend>Choose Your Vehicle</legend>
+                <div class="car-options">
+                    <label class="car-card" for="sedan">
+                        <input type="radio" name="car" value="sedan" id="sedan" checked>
+                        <div class="card-content">
+                            <img src="/images/sedan.png" alt="A modern sedan car">
+                            <div class="car-info">
+                                <span class="car-title">Sedan</span>
+                                <span class="car-price">₹2500/day</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="car-card" for="suv">
+                        <input type="radio" name="car" value="suv" id="suv">
+                        <div class="card-content">
+                            <img src="/images/suv.png" alt="A family SUV">
+                            <div class="car-info">
+                                <span class="car-title">SUV</span>
+                                <span class="car-price">₹3500/day</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="car-card" for="hatchback">
+                        <input type="radio" name="car" value="hatchback" id="hatchback">
+                        <div class="card-content">
+                            <img src="/images/hatchback.png" alt="A compact hatchback">
+                            <div class="car-info">
+                                <span class="car-title">Hatchback</span>
+                                <span class="car-price">₹2000/day</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="car-card" for="sports">
+                        <input type="radio" name="car" value="sports" id="sports">
+                        <div class="card-content">
+                            <img src="/images/sports.png" alt="A sleek sports car">
+                            <div class="car-info">
+                                <span class="car-title">Sports Car</span>
+                                <span class="car-price">₹6000/day</span>
+                            </div>
+                        </div>
+                    </label>
+                    <label class="car-card" for="luxury">
+                        <input type="radio" name="car" value="luxury" id="luxury">
+                        <div class="card-content">
+                            <img src="/images/luxury.png" alt="A luxury sports car">
+                            <div class="car-info">
+                                <span class="car-title">Luxury</span>
+                                <span class="car-price">₹8000/day</span>
+                            </div>
+                        </div>
+                    </label>
+                </div>
+            </fieldset>
+
+            <div class="form-details">
+                <div class="form-group" style="grid-column: 1 / -1;"> <label for="days">Number of Days:</label>
+                    <input type="number" id="days" name="days" min="1" value="1" required>
+                </div>
+            </div>
+            
+            <button type="submit">Book Now</button>
+        </form>
+    </div>
+
+    <script>
+        const radioButtons = document.querySelectorAll('input[name="car"]');
+        const carCards = document.querySelectorAll('.car-card');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                carCards.forEach(card => card.classList.remove('selected'));
+                if (radio.checked) {
+                    radio.parentElement.classList.add('selected');
+                }
+            });
+        });
+        document.querySelector('input[name="car"]:checked').parentElement.classList.add('selected');
+    </script>
+</body>
+</html>
